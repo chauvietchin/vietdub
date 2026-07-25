@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VietDub AI - Tiện Ích Lồng Tiếng Phim Tự Động Cho Firefox (Desktop & Android)</title>
+  <link rel="icon" type="image/png" href="icon48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --card-bg: rgba(18, 24, 38, 0.75);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --firefox-orange: #ff7139;
+      --firefox-glow: rgba(255, 113, 57, 0.4);
+      --accent: #a855f7;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(255, 113, 57, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(168, 85, 247, 0.15) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 13, 22, 0.85);
+      border-bottom: 1px solid var(--card-border);
+      padding: 16px 24px;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      background: linear-gradient(135deg, #ff9a76, #ff7139, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--firefox-orange), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 16px var(--firefox-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* Top Notice Banner */
+    .ios-notice-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(185, 28, 28, 0.3));
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      padding: 14px 20px;
+      border-radius: 14px;
+      max-width: 900px;
+      margin: 0 auto 28px auto;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(239, 68, 68, 0.2);
+    }
+
+    .ios-notice-banner strong {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Container Main */
+    .main-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 80px 24px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      text-align: center;
+      padding: 20px 0 50px 0;
+    }
+
+    .badge-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 113, 57, 0.15);
+      border: 1px solid rgba(255, 113, 57, 0.3);
+      color: #ffaa8a;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.3);
+      color: #4ade80;
+    }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ffffff 30%, #ffaa8a 70%, #e879f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto 32px auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7139, #e11d48);
+      color: #ffffff;
+      padding: 16px 36px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 24px var(--firefox-glow);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 113, 57, 0.6);
+    }
+
+    .author-tag {
+      font-size: 14px;
+      color: #fbbf24;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(251, 191, 36, 0.1);
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.2);
+    }
+
+    /* Grid Layout Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 113, 57, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 113, 57, 0.15);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 113, 57, 0.2), rgba(168, 85, 247, 0.2));
+      border: 1px solid rgba(255, 113, 57, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .card-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Pro Tip Box */
+    .tip-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tip-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 6px; height: 100%;
+      background: linear-gradient(to bottom, #f59e0b, #d97706);
+    }
+
+    .tip-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-bottom: 16px;
+    }
+
+    .sub-steps {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 12px;
+    }
+
+    .sub-steps ol {
+      padding-left: 20px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .sub-steps li {
+      margin-bottom: 8px;
+    }
+
+    .prompt-box {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px dashed rgba(245, 158, 11, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #fef08a;
+      margin: 10px 0;
+    }
+
+    /* Section Headers */
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    /* Step Timeline */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--firefox-orange), var(--accent));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px var(--firefox-glow);
+    }
+
+    .step-body h4 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .manual-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 113, 57, 0.3);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .manual-box ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .manual-box li {
+      margin-bottom: 4px;
+    }
+
+    code.cmd {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Nav -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-logo"><img src="icon48.png" style="width: 26px; height: 26px; border-radius: 6px; display: block;" alt="VietDub AI Logo"></div>
+        <span>VietDub AI (Firefox Official)</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#benefits">Lợi Ích</a></li>
+        <li><a href="#features">Tính Năng</a></li>
+        <li><a href="#pro-tip">Mẹo AI</a></li>
+        <li><a href="#subsource-guide">Tải Việt Sub</a></li>
+        <li><a href="#install">Cài Đặt 1-Click</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Wrapper -->
+  <div class="main-wrapper">
+
+    <!-- Top Notice Banner for iOS -->
+    <div class="ios-notice-banner">
+      ⚠️ <strong>LƯU Ý QUAN TRỌNG:</strong> Tiện ích <strong>KHÔNG HỖ TRỢ CÁC THIẾT BỊ iOS (IPHONE / IPAD)</strong>. Nếu bạn đang dùng iPhone/iPad xin vui lòng bỏ qua tiện ích này <i>(do chính sách hệ điều hành iOS không hỗ trợ nạp Add-ons tiện ích mở rộng)</i>.
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="badge-group">
+        <div class="badge badge-success">🎉 Đã Xuất Bản Chính Thức Trên Firefox Add-ons (AMO)</div>
+        <div class="badge">🦊 Gecko Engine • Firefox Desktop & Firefox Android 142.0+</div>
+      </div>
+      <h1 class="hero-title">Lồng Tiếng Phim Tự Động<br>Từ Phụ Đề Rời Cho Firefox (Desktop & Mobile)</h1>
+      <p class="hero-subtitle">Thuyết minh phim mượt mà 0ms độ trễ, ngữ điệu giọng đọc Tiếng Việt tự nhiên. Tự động tương thích 100% trên trình duyệt Firefox Desktop (Máy tính) và Firefox Android (Điện thoại di động).</p>
+      
+      <div class="cta-buttons">
+        <a href="https://addons.mozilla.org/vi/firefox/addon/vietdub-ai-long-tieng-phim-phu/" target="_blank" class="btn-primary">
+          🦊 Tải 1-Click Trên Firefox Add-ons Store
+        </a>
+      </div>
+
+      <div class="author-tag">✨ Tác giả & Phát triển: Châu Việt Chín</div>
+    </section>
+
+    <!-- Key Benefits Section -->
+    <section id="benefits" style="margin-bottom: 60px;">
+      <div class="section-header">
+        <h2 class="section-title">Lợi Ích Vượt Trội</h2>
+        <p style="color: var(--text-muted);">Giải pháp xem phim hiện đại không cần tập trung đọc dòng chữ phụ đề nhỏ</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">👁️</div>
+          <h3 class="card-title">Xem Phim Không Cần Đọc Sub</h3>
+          <p class="card-text">Giúp người cao tuổi, trẻ em, người mắt kém hoặc người bận rộn vừa làm việc vừa rảnh tay thưởng thức trọn vẹn bộ phim.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎬</div>
+          <h3 class="card-title">Tương Thích Mọi Trang Web Phim</h3>
+          <p class="card-text">Hoạt động mượt mà trên PhimMoi, Motchill, YouTube, Netflix và tất cả website xem phim chạy thẻ HTML5 video.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Miễn Phí & Độ Trễ 0ms</h3>
+          <p class="card-text">Dịch trước 100% toàn bộ câu thoại ngay khi nạp file sub, giúp âm thanh phát mượt mà không bị khựng lại chờ dịch.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🦊</div>
+          <h3 class="card-title">Chứng Nhận Bảo Mật 100% Từ Firefox</h3>
+          <p class="card-text">Vượt qua bài kiểm tra bảo mật khắt khe của Mozilla Add-ons Hub, cài đặt 1-Click trực tiếp trên cả Firefox Máy tính và Điện thoại Android.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pro Tip Section -->
+    <section id="pro-tip">
+      <div class="tip-card">
+        <div class="tip-header">
+          <span>💡 MẸO VÀNG CHO TRẢI NGHIỆM ĐỈNH CAO</span>
+        </div>
+        <p style="color: #cbd5e1; font-size: 15px; margin-bottom: 12px;">
+          Để đạt chất lượng lồng tiếng chuẩn điện ảnh, tự nhiên như phim truyền hình chuyên nghiệp:
+        </p>
+        <ul style="color: var(--text-muted); font-size: 14px; padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+          <li><b>Cách 1 (Tốt Nhất)</b>: Nạp file phụ đề <b>Tiếng Việt có sẵn</b> (Việt Sub được biên dịch bởi các dịch giả phim thủ công). Giọng đọc AI sẽ xướng âm ngữ điệu cực kỳ tự nhiên.</li>
+          <li><b>Cách 2 (Khi chỉ có phụ đề Tiếng Nước Ngoài)</b>: Mở file lấy nội dung chữ text rồi gửi cho AI dịch theo 3 bước đơn giản:</li>
+        </ul>
+
+        <div class="sub-steps">
+          <ol>
+            <li><b>Bước 2.1 - Mở file lấy text</b>: Nhấp chuột phải vào file phụ đề (<code>.srt</code> hoặc <code>.vtt</code>) ➔ Chọn <b>Open with</b> (Mở bằng) ➔ Chọn <b>Notepad</b> (hoặc trình chỉnh sửa văn bản trên điện thoại), sau đó bôi đen toàn bộ và Copy (<code>Ctrl + A</code> ➔ <code>Ctrl + C</code>).</li>
+            <li><b>Bước 2.2 - Gửi cho AI dịch</b>: Dán văn bản vừa copy gửi cho <b>ChatGPT</b> hoặc <b>Google Gemini</b> kèm câu lệnh:
+              <div class="prompt-box">
+                "Hãy dịch nội dung phụ đề này sang tiếng Việt, đảm bảo văn phong tự nhiên, sát ngữ cảnh giao tiếp trong phim và giữ nguyên các mốc thời gian sub."
+              </div>
+            </li>
+            <li><b>Bước 2.3 - Dán lại vào file sub</b>: Copy bản dịch Tiếng Việt của AI ➔ Dán đè lại vào file phụ đề và Lưu lại (<code>Ctrl + S</code>) ➔ Nạp file này vào <b>VietDub AI</b> để nghe thuyết minh Tiếng Việt tuyệt vời nhất!</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subsource.net Download Guide Section -->
+    <section id="subsource-guide" style="margin-bottom: 60px;">
+      <div class="tip-card" style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3);">
+        <div class="tip-header" style="color: #34d399;">
+          <span>🌐 HƯỚNG DẪN TẢI VIỆT SUB CHUẨN TỪ SUBSOURCE.NET</span>
+        </div>
+        <p style="color: #e2e8f0; font-size: 15px; margin-bottom: 14px; font-weight: 600;">
+          Chỉ 4 Bước Đơn Giản Lấy Việt Sub Chất Lượng Cao Từ Subsource.net:
+        </p>
+
+        <div class="sub-steps" style="border-color: rgba(16, 185, 129, 0.2);">
+          <ol>
+            <li><b>Bước 1 - Truy cập Subsource</b>: Mở trình duyệt vào trang <a href="https://subsource.net/" target="_blank" style="color: #34d399; font-weight: 700; text-decoration: underline;">https://subsource.net/</a>. Đây là kho lưu trữ phụ đề đa ngôn ngữ lớn nhất hiện nay.</li>
+            <li><b>Bước 2 - Tìm tên phim</b>: Gõ tên phim (tên tiếng Anh hoặc tên gốc, ví dụ: <i>Deadpool, Mortal Kombat, House of the Dragon...</i>) vào thanh tìm kiếm ở giữa trang ➔ Bấm <b>Enter</b> hoặc icon 🔍 Kính lúp.</li>
+            <li><b>Bước 3 - Chọn Ngôn ngữ Vietnamese</b>: Nhấp chọn đúng bộ phim trong danh sách kết quả ➔ Tại trang chi tiết phim, chuyển sang mục <b>Languages</b> (Ngôn ngữ) ➔ Chọn <b>Vietnamese</b> (Tiếng Việt) để lọc riêng các bản Việt Sub.</li>
+            <li><b>Bước 4 - Tải file phụ đề (.srt)</b>: Chọn bản phụ đề khớp với bản phim bạn xem (Ví dụ: <i>1080p, WEB-DL, Bluray...</i>) ➔ Nhấn nút <b>Download</b> (Tải về). File tải về dạng <code>.srt</code> hoặc nén <code>.zip</code> (giải nén ra file <code>.srt</code>) ➔ Nạp ngay vào tiện ích <b>VietDub AI</b> để thưởng thức!</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Core Features Section -->
+    <section id="features" style="margin-bottom: 60px;">
+      <div class="section-header">
+        <h2 class="section-title">8 Tính Năng Cốt Lõi</h2>
+        <p style="color: var(--text-muted);">Tối ưu hóa chuyên biệt cho hệ sinh thái trình duyệt Firefox</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">🎙️</div>
+          <h4 class="card-title">1. Giọng Tiếng Việt Tự Nhiên</h4>
+          <p class="card-text">Công nghệ Google TTS Audio phát âm tròn vành rõ chữ, chuẩn ngữ điệu người Việt.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h4 class="card-title">2. Dịch Trước 100% Sub</h4>
+          <p class="card-text">Dịch sẵn toàn bộ câu sub theo lô với tiến độ <code>✅ Đã dịch sẵn 100%!</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⏱️</div>
+          <h4 class="card-title">3. Tăng Tốc Đọc Câu Dài</h4>
+          <p class="card-text">Tự động ép tốc độ đọc <code>1.0x - 2.2x</code> linh hoạt, trừ hao khoảng nghỉ 250ms giữa 2 câu.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <h4 class="card-title">4. Dịch Đa Ngôn Ngữ</h4>
+          <p class="card-text">Tự động phát hiện & dịch phụ đề Anh, Bồ Đào Nha, Tây Ban Nha, Trung, Nhật, Hàn... sang Việt.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📌</div>
+          <h4 class="card-title">5. Ghim Đồng Bộ 1-Click</h4>
+          <p class="card-text">Nút <code>[ -0.5s ]</code>, <code>[ +0.5s ]</code> và nút Ghim câu thoại giúp cân chỉnh độ trễ chuẩn xác.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🖥️</div>
+          <h4 class="card-title">6. Hỗ Trợ Fullscreen</h4>
+          <p class="card-text">Tự động gắn nút bấm nổi đè lên trình phát video khi xem phim ở chế độ Toàn màn hình.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📢</div>
+          <h4 class="card-title">7. Audio Watermark 3 Mốc</h4>
+          <p class="card-text">Tự động phát câu đóng dấu bản quyền Châu Việt Chín tại 3 mốc (Đầu 3s, Giữa 50%, 75%).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">☕</div>
+          <h4 class="card-title">8. Thẻ Donate VietQR</h4>
+          <p class="card-text">Tích hợp nút bấm bật/tắt thẻ mã QR Mời Cà Phê nổi bật nhẹ nhàng bên trái bảng điều khiển.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Guide Section -->
+    <section id="install">
+      <div class="section-header">
+        <h2 class="section-title">Cài Đặt 1-Click Trên Firefox</h2>
+        <p style="color: var(--text-muted);">Cực kỳ đơn giản dành cho cả Firefox Desktop (Máy tính) và Firefox Android (Điện thoại)</p>
+      </div>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Truy Cập Cửa Hàng Firefox Add-ons</h4>
+            <p>Bấm nút <b>"Tải 1-Click Trên Firefox Add-ons Store"</b> ở đầu trang. 
+            <br><i>(Trong trường hợp bạn mở trực tiếp trình duyệt Firefox mà không qua đường link từ trang web, hãy vào cửa hàng theo cách sau):</i></p>
+            <div class="manual-box">
+              <ul>
+                <li>💻 <b>Trên Firefox Máy tính (PC)</b>: Bấm icon <b>Menu 3 gạch (≡)</b> ở góc phải màn hình ➔ Chọn <b>Tiện ích mở rộng và chủ đề (Add-ons and themes)</b> <i>(hoặc gõ <code class="cmd">about:addons</code> / nhấn <code class="cmd">Ctrl + Shift + A</code>)</i> ➔ Gõ từ khóa <b>VietDub AI</b> vào thanh tìm kiếm ở góc trên ➔ Nhấn <b>Enter</b>.</li>
+                <li>📱 <b>Trên Firefox Điện thoại (Android)</b>: Bấm icon <b>Menu 3 chấm (⋮)</b> ở góc màn hình ➔ Chọn <b>Tiện ích mở rộng (Add-ons)</b> ➔ Chọn <b>Quản lý tiện ích mở rộng</b> ➔ Gõ từ khóa <b>VietDub AI</b> để tìm kiếm.</li>
+                <li>🌐 <b>Hoặc gõ trực tiếp địa chỉ</b>: <code class="cmd">addons.mozilla.org</code> trên thanh địa chỉ Firefox rồi tìm <b>VietDub AI</b>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Nhấn "Thêm Vào Firefox" (Add to Firefox)</h4>
+            <p>Nhấn vào nút màu xanh <b>Thêm vào Firefox (Add to Firefox)</b> và chọn <b>Đồng ý (Add)</b> khi thông báo xác nhận hiện ra.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Xem Phim & Thưởng Thức Lồng Tiếng</h4>
+            <p>Truy cập trang xem phim bất kỳ (PhimMoi, Motchill, YouTube...), bấm biểu tượng nốt nhạc <code>🎵</code> VietDub AI nổi ở góc màn hình ➔ Nạp file phụ đề và nghe lồng tiếng Việt mượt mà!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 VietDub AI Extension (Firefox Desktop & Firefox Android). Được phát triển bởi <b>Châu Việt Chín</b>.</p>
+    <p style="font-size: 12px; margin-top: 6px;">Chúc bạn có những giây phút xem phim tuyệt vời nhất!</p>
+  </footer>
+
+</body>
+</html>
