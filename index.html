@@ -41,15 +41,26 @@
     }
 
     /* Header & Navigation */
+    /* Header Auto-Hide on Scroll */
     header {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 100;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       background: rgba(9, 13, 22, 0.85);
       border-bottom: 1px solid var(--card-border);
       padding: 16px 24px;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+      will-change: transform, opacity;
+    }
+
+    header.header-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .nav-container {
@@ -126,8 +137,8 @@
     /* Container Main */
     .main-wrapper {
       max-width: 1200px;
-      margin: 0 auto;
-      padding: 40px 24px 80px 24px;
+      margin: 90px auto 0 auto;
+      padding: 20px 24px 80px 24px;
     }
 
     /* Hero Section */
@@ -769,5 +780,37 @@
     <p style="font-size: 12px; margin-top: 6px;">Chúc bạn có những giây phút xem phim tuyệt vời nhất!</p>
   </footer>
 
+<!-- Auto Hide Header Script -->
+  <script>
+    (function() {
+      let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
+      let accumScrollUp = 0;
+      const header = document.querySelector('header');
+      window.addEventListener('scroll', function() {
+        const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+        const delta = currentScrollY - lastScrollY;
+        const headerHeight = header ? header.offsetHeight : 70;
+        const scrollUpThreshold = headerHeight * 3; // Must scroll up 3x header height to reveal
+
+        if (currentScrollY <= 20) {
+          // At top of page, always show header
+          header.classList.remove('header-hidden');
+          accumScrollUp = 0;
+        } else if (delta > 5) {
+          // Scrolling down: hide header
+          header.classList.add('header-hidden');
+          accumScrollUp = 0;
+        } else if (delta < -5) {
+          // Scrolling up: accumulate scroll up distance
+          accumScrollUp += Math.abs(delta);
+          if (accumScrollUp >= scrollUpThreshold) {
+            header.classList.remove('header-hidden');
+          }
+        }
+
+        lastScrollY = currentScrollY;
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
